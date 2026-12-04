@@ -22,7 +22,7 @@ class App:
         self.root = tk.Tk()
         self.root.title("Визуализатор алгоритмов поиска пути")
 
-        self.grid = Grid(25, 40)
+        self.grid = Grid(25,40)
         self.finder = None
         self.running = False
         self.after_id = None
@@ -67,12 +67,7 @@ class App:
             ("start", "Старт"),
             ("goal", "Финиш"),
         ):
-            tk.Radiobutton(
-                panel,
-                text=text,
-                value=value,
-                variable=self.tool
-            ).pack(anchor="w")
+            tk.Radiobutton(panel, text=text, value=value, variable=self.tool).pack(anchor="w")
 
         tk.Button(panel, text="Случайные стены", command=self.random_walls).pack(fill="x", pady=10)
         tk.Button(panel, text="Очистить стены", command=self.clear_walls).pack(fill="x")

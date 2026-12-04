@@ -1,7 +1,6 @@
 import heapq
 from collections import deque
 
-
 class PathFinder:
 
     name = ""
@@ -37,7 +36,6 @@ class PathFinder:
         self.finished = True
         return self.path
 
-
 class BFS(PathFinder):
 
     name = "BFS (волновой)"
@@ -62,26 +60,30 @@ class BFS(PathFinder):
                 changed.append(nb)
         return changed
 
-
 class Dijkstra(PathFinder):
 
     name = "Дейкстра"
 
     def __init__(self, grid):
         super().__init__(grid)
-        self.dist = {self.start: 0}           
-        self.heap = [(0, self.start)]          
+        self.dist = {self.start: 0}
+        self.heap = [(0, self.start)]
 
     def step(self):
-        if not self.heap:
+        cell = None
+        while self.heap:
+            dist, candidate = heapq.heappop(self.heap)
+            if candidate not in self.closed_cells:
+                cell = candidate
+                break
+        if cell is None:
             return self._no_path()
-        dist, cell = heapq.heappop(self.heap)  
         self._visit(cell)
         if cell == self.goal:
             return [cell] + self._finish_path()
         changed = [cell]
         for nb in self.grid.neighbors(cell):
-            new_dist = dist + 1                
+            new_dist = dist + 1
             if nb not in self.dist or new_dist < self.dist[nb]:
                 self.dist[nb] = new_dist
                 self.parent[nb] = cell
@@ -89,7 +91,6 @@ class Dijkstra(PathFinder):
                 self.open_cells.add(nb)
                 changed.append(nb)
         return changed
-
 
 class AStar(PathFinder):
    
