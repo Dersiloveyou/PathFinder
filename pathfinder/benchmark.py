@@ -8,7 +8,6 @@ ROWS, COLS = 25, 40
 RANDOM_MAPS = 50
 REPEATS = 100
 
-
 def empty_map():
     return Grid(ROWS, COLS)
 
@@ -27,7 +26,6 @@ def u_trap():
         grid.add_wall((6, c))
         grid.add_wall((18, c))
     return grid
-
 
 def random_map(density, seed):
     random.seed(seed)
@@ -70,7 +68,6 @@ def main():
     for title, grids, repeats in cases:
         for name, (expanded, steps, ms) in measure(grids, repeats).items():
             print("%-44s %-16s %10.1f %10.1f %10.3f" % (title, name, expanded, steps, ms))
-
 
 if __name__ == "__main__":
     main()
